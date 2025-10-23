@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Native AOT Configuration -->
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>true</PublishTrimmed>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+
+    <!-- Optimization -->
+    <TrimMode>link</TrimMode>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <IlcOptimizationPreference>Speed</IlcOptimizationPreference>
+
+    <!-- Application Info -->
+    <AssemblyName>BrightnessControl</AssemblyName>
+    <Product>Windows Brightness Control</Product>
+    <Version>1.0.0</Version>
+    <Authors>Brightness Team</Authors>
+    <Description>Lightweight Windows brightness control tool with smooth transitions</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- System Dependencies -->
+    <PackageReference Include="System.Management" Version="8.0.0" />
+    <PackageReference Include="System.Text.Json" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Test Dependencies (Development only) -->
+    <PackageReference Include="xUnit" Version="2.6.2" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="xUnit.runner.visualstudio" Version="2.5.4" Condition="'$(Configuration)' == 'Debug'" />
+    <PackageReference Include="Moq" Version="4.20.70" Condition="'$(Configuration)' == 'Debug'" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="Core\**\*.cs" />
+    <Compile Include="UI\**\*.cs" />
+    <Compile Include="Utils\**\*.cs" />
+  </ItemGroup>
+
+</Project>
